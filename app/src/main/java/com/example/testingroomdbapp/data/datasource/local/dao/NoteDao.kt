@@ -1,6 +1,7 @@
 package com.example.testingroomdbapp.data.datasource.local.dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -13,4 +14,7 @@ interface NoteDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addNote(noteDaoEntity: NoteDaoEntity): Unit
+
+    @Delete
+    suspend fun deleteNote(noteDaoEntity: NoteDaoEntity): Unit
 }

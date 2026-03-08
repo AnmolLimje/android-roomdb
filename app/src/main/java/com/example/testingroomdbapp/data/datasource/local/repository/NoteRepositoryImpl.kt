@@ -26,7 +26,7 @@ class NoteRepositoryImpl @Inject constructor(
         TODO("Not yet implemented")
     }
 
-    override fun deleteNote(note: Note) {
-        TODO("Not yet implemented")
+    override suspend fun deleteNote(note: Note) = withContext(Dispatchers.IO) {
+        noteDao.deleteNote(note.toNoteDaoEntity())
     }
 }
