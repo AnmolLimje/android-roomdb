@@ -11,7 +11,7 @@ import java.util.Date
 @TypeConverters(DateConverter::class)
 data class NoteDaoEntity(
     @PrimaryKey(autoGenerate = true)
-    val id: Int,
+    val id: Int = 0, //Ensure default is 0 not other like -1. Else Room will not autogenerate value
     val title: String,
     val content: String,
     val date: Date
