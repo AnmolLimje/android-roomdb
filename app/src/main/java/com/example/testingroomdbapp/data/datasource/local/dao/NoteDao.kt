@@ -9,8 +9,8 @@ import com.example.testingroomdbapp.data.datasource.local.entity.NoteDaoEntity
 @Dao
 interface NoteDao {
     @Query("Select * from notes")
-    fun getNotes(): List<NoteDaoEntity>
+    suspend fun getNotes(): List<NoteDaoEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun addNote(noteDaoEntity: NoteDaoEntity): Unit
+    suspend fun addNote(noteDaoEntity: NoteDaoEntity): Unit
 }

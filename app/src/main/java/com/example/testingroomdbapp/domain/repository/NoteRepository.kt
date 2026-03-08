@@ -3,7 +3,7 @@ package com.example.testingroomdbapp.domain.repository
 import com.example.testingroomdbapp.domain.entity.Note
 
 interface NoteRepository {
-    fun getNotes(): List<Note>
+    suspend fun getNotes(): List<Note>
     fun getNoteById(id: Int): Note?
     suspend fun addNote(note: Note)
     fun updateNote(note: Note)

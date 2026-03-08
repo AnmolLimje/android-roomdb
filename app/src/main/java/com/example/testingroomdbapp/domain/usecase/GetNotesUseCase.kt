@@ -7,7 +7,7 @@ import javax.inject.Inject
 class GetNotesUseCase @Inject constructor(
     private val repository: NoteRepository
 ) {
-    operator fun invoke(): List<Note> {
+    suspend operator fun invoke(): List<Note> {
         return repository.getNotes()
     }
 }

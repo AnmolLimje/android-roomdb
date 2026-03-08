@@ -7,6 +7,7 @@ import com.example.testingroomdbapp.domain.entity.Note
 import com.example.testingroomdbapp.domain.usecase.AddNoteUseCase
 import com.example.testingroomdbapp.domain.usecase.GetNotesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -31,11 +32,22 @@ class NoteViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<UiState>(UiState())
     val uiState = _uiState.asStateFlow()
 
-    fun addNote(note: Note) {
-        _uiState.update { it.copy(loading = true) }
+    init {
         viewModelScope.launch {
-            addNoteUseCase(note)
+            _uiState.update {
+                it.copy(
+                    loading = false,
+                    notes = getNotesUseCase()
+                )
+            }
         }
+    }
+
+    fun addNote(note: Note) = viewModelScope.launch {
+        _uiState.update { it.copy(loading = true) }
+
+        addNoteUseCase(note)
+
         _uiState.update {
             it.copy(
                 loading = false,
