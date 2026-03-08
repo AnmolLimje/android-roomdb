@@ -1,5 +1,6 @@
 package com.example.testingroomdbapp.presentation.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -19,8 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.testingroomdbapp.domain.entity.Note
@@ -66,7 +73,7 @@ fun NoteScreen(
                     if (noteTitle.isNotBlank()) {
                         viewModel.addNote(
                             Note(
-                                title = noteTitle, content = noteContent,
+                                title = noteTitle.trim(), content = noteContent.trim(),
                                 date = java.util.Date()
                             )
                         )
@@ -82,18 +89,39 @@ fun NoteScreen(
             // Display List of Notes
             LazyColumn {
                 items(state.notes) { note ->
-                    Text(
-                        text = "${note.title}: ${note.content}",
-                        modifier = Modifier.padding(8.dp)
-                    )
+                    NoteItem(note)
                 }
             }
         }
     }
 }
 
+@Composable
+fun NoteItem(note: Note) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 5.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.Cyan
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                note.title, style = MaterialTheme.typography.headlineMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                )
+            )
+            Text(note.content)
+        }
+    }
+}
 
-@Preview(showBackground = true, showSystemUi = true)
+
+//@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun NoteScreenPreview() {
     TestingRoomDBAppTheme {
